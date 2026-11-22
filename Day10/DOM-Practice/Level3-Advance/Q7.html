@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live City Search</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        li {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Live City Search</h1>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search for a city..."
+    >
+
+    <ul id="cityList"></ul>
+
+    <script>
+        const cities = [
+            "Chennai",
+            "Coimbatore",
+            "Madurai",
+            "Salem",
+            "Namakkal",
+            "Trichy",
+            "Bangalore",
+            "Mumbai",
+            "Delhi",
+            "Hyderabad"
+        ];
+
+        const searchInput = document.getElementById("searchInput");
+        const cityList = document.getElementById("cityList");
+
+        function displayCities(cityArray) {
+            cityList.innerHTML = "";
+
+            if (cityArray.length === 0) {
+                cityList.innerHTML = "<li>No cities found</li>";
+                return;
+            }
+
+            cityArray.forEach(function (city) {
+                const li = document.createElement("li");
+                li.textContent = city;
+                cityList.appendChild(li);
+            });
+        }
+
+        searchInput.addEventListener("input", function () {
+            const searchText = searchInput.value.toLowerCase();
+
+            const filteredCities = cities.filter(function (city) {
+                return city.toLowerCase().includes(searchText);
+            });
+
+            displayCities(filteredCities);
+        });
+
+        displayCities(cities);
+    </script>
+
+</body>
+</html>

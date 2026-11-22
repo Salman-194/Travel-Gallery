@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Q7</title>
+</head>
+<body>
+
+    <h1>Live Text Preview</h1>
+
+    <label for="userInput">Enter your name:</label>
+    <input type="text" id="userInput" placeholder="Type something">
+
+    <p id="output">Your text will appear here.</p>
+
+    <script>
+        const input = document.getElementById("userInput");
+        const output = document.getElementById("output");
+
+        input.addEventListener("input", function () {
+            output.textContent = input.value;
+        });
+    </script>
+
+</body>
+</html>

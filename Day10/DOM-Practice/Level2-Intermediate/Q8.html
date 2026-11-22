@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 2 Q8</title>
+</head>
+<body>
+
+    <h1>Welcome!</h1>
+
+    <input type="text" id="userName" placeholder="Enter your name">
+
+    <button id="saveButton">Save Name</button>
+
+    <p id="greeting"></p>
+
+    <script>
+        const input = document.getElementById("userName");
+        const button = document.getElementById("saveButton");
+        const greeting = document.getElementById("greeting");
+
+        const savedName = localStorage.getItem("userName");
+
+        if (savedName) {
+            greeting.textContent = "Welcome back, " + savedName + "!";
+        }
+
+        button.addEventListener("click", function () {
+            const name = input.value.trim();
+
+            if (name !== "") {
+                localStorage.setItem("userName", name);
+                greeting.textContent = "Welcome, " + name + "!";
+                input.value = "";
+            } else {
+                greeting.textContent = "Please enter your name.";
+            }
+        });
+    </script>
+
+</body>
+</html>

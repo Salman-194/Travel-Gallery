@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 3 Q6</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .product {
+            padding: 12px;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Shopping Cart</h1>
+
+    <div id="products"></div>
+
+    <h2>Your Cart</h2>
+    <ul id="cartList"></ul>
+
+    <h3 id="total">Total: ₹0</h3>
+
+    <script>
+        const productData = [
+            { id: 1, name: "Keyboard", price: 800 },
+            { id: 2, name: "Mouse", price: 400 },
+            { id: 3, name: "Headphones", price: 1200 }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+
+        const productsContainer = document.getElementById("products");
+        const cartList = document.getElementById("cartList");
+        const totalDisplay = document.getElementById("total");
+
+        function displayProducts() {
+            productsContainer.innerHTML = "";
+
+            productData.forEach(function (product) {
+                const div = document.createElement("div");
+                div.classList.add("product");
+
+                const name = document.createElement("span");
+                name.textContent = product.name + " - ₹" + product.price + " ";
+
+                const button = document.createElement("button");
+                button.textContent = "Add to Cart";
+
+                button.addEventListener("click", function () {
+                    addToCart(product);
+                });
+
+                div.append(name, button);
+                productsContainer.append(div);
+            });
+        }
+
+        function addToCart(product) {
+            const existingItem = cart.find(function (item) {
+                return item.id === product.id;
+            });
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            displayCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem("shoppingCart", JSON.stringify(cart));
+        }
+
+        function displayCart() {
+            cartList.innerHTML = "";
+
+            let total = 0;
+
+            cart.forEach(function (item) {
+                const listItem = document.createElement("li");
+
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                listItem.textContent =
+                    item.name + " × " + item.quantity + " = ₹" + itemTotal;
+
+                cartList.append(listItem);
+            });
+
+            totalDisplay.textContent = "Total: ₹" + total;
+        }
+
+        displayProducts();
+        displayCart();
+    </script>
+
+</body>
+</html>

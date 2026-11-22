@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 3 Q3</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 200px;
+            padding: 15px;
+            background-color: #eeeeee;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Travel Gallery</h1>
+
+    <button class="filter" data-filter="all">All</button>
+    <button class="filter" data-filter="beaches">Beaches</button>
+    <button class="filter" data-filter="mountains">Mountains</button>
+
+    <div class="gallery">
+
+        <div class="card" data-category="beaches">
+            <img src="https://placehold.co/200x120?text=Beach+1" alt="Beach">
+            <h3>Beach Paradise</h3>
+        </div>
+
+        <div class="card" data-category="mountains">
+            <img src="https://placehold.co/200x120?text=Mountain+1" alt="Mountain">
+            <h3>Mountain View</h3>
+        </div>
+
+        <div class="card" data-category="beaches">
+            <img src="https://placehold.co/200x120?text=Beach+2" alt="Beach">
+            <h3>Golden Beach</h3>
+        </div>
+
+        <div class="card" data-category="mountains">
+            <img src="https://placehold.co/200x120?text=Mountain+2" alt="Mountain">
+            <h3>Snow Mountains</h3>
+        </div>
+
+    </div>
+
+    <script>
+        const filterButtons = document.querySelectorAll(".filter");
+        const cards = document.querySelectorAll(".card");
+
+        filterButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                const selectedCategory = button.dataset.filter;
+
+                cards.forEach(function (card) {
+                    const category = card.dataset.category;
+
+                    if (
+                        selectedCategory === "all" ||
+                        category === selectedCategory
+                    ) {
+                        card.classList.remove("hidden");
+                    } else {
+                        card.classList.add("hidden");
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

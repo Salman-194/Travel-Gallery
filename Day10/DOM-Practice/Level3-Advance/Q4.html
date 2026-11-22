@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 3 Q4</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .tab-button {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background-color: #ddd;
+        }
+
+        .tab-button.active {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Tabs</h1>
+
+    <div id="tabContainer">
+        <div class="tab-buttons">
+            <button class="tab-button active" data-tab="home">Home</button>
+            <button class="tab-button" data-tab="about">About</button>
+            <button class="tab-button" data-tab="contact">Contact</button>
+        </div>
+
+        <div id="home" class="tab-panel active">
+            <h2>Home</h2>
+            <p>Welcome to the Home tab.</p>
+        </div>
+
+        <div id="about" class="tab-panel">
+            <h2>About</h2>
+            <p>This is the About section.</p>
+        </div>
+
+        <div id="contact" class="tab-panel">
+            <h2>Contact</h2>
+            <p>This is the Contact section.</p>
+        </div>
+    </div>
+
+    <script>
+        const tabContainer = document.getElementById("tabContainer");
+
+        tabContainer.addEventListener("click", function (event) {
+
+            if (event.target.classList.contains("tab-button")) {
+
+                const selectedTab = event.target.dataset.tab;
+
+                const buttons = document.querySelectorAll(".tab-button");
+                const panels = document.querySelectorAll(".tab-panel");
+
+                buttons.forEach(function (button) {
+                    button.classList.remove("active");
+                });
+
+                panels.forEach(function (panel) {
+                    panel.classList.remove("active");
+                });
+
+                event.target.classList.add("active");
+
+                document.getElementById(selectedTab).classList.add("active");
+            }
+        });
+    </script>
+
+</body>
+</html>

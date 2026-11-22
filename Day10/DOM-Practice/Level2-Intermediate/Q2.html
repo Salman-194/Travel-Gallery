@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 2 Q2</title>
+</head>
+<body>
+
+    <h1>My Favourite Fruits</h1>
+
+    <ul id="fruitList"></ul>
+
+    <script>
+        const fruits = ["Apple", "Mango", "Orange", "Banana", "Grapes"];
+
+        const fruitList = document.getElementById("fruitList");
+
+        fruits.forEach(function (fruit) {
+            const listItem = document.createElement("li");
+
+            listItem.textContent = fruit;
+
+            fruitList.append(listItem);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 2 Q6</title>
+
+    <style>
+        .accordion-heading {
+            background-color: #eeeeee;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 12px;
+        }
+
+        .accordion-content.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Accordion Example</h1>
+
+    <h3 class="accordion-heading" id="heading">
+        What is JavaScript?
+    </h3>
+
+    <p class="accordion-content" id="content">
+        JavaScript is a programming language used to make web pages interactive.
+    </p>
+
+    <script>
+        const heading = document.getElementById("heading");
+        const content = document.getElementById("content");
+
+        heading.addEventListener("click", function () {
+            content.classList.toggle("show");
+        });
+    </script>
+
+</body>
+</html>

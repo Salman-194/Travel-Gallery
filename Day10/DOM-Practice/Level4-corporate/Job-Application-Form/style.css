@@ -1,0 +1,135 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+section {
+    margin-bottom: 28px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+h2 {
+    color: #1e40af;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+input:not([type="checkbox"]),
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+section label:has(input[type="checkbox"]) {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#saveDraft {
+    background: #475569;
+}
+
+#saveDraft:hover {
+    background: #334155;
+}
+
+.error-summary {
+    background: #fee2e2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.error-summary ul {
+    margin: 10px 0 0 20px;
+}
+
+.success-message {
+    background: #dcfce7;
+    border: 1px solid #22c55e;
+    color: #166534;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+}

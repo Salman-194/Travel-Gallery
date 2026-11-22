@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 2 Q7</title>
+</head>
+<body>
+
+    <h1>Character Counter</h1>
+
+    <textarea id="message" maxlength="100"
+        rows="5" cols="40"
+        placeholder="Type your message..."></textarea>
+
+    <p id="count">100 characters remaining</p>
+
+    <script>
+        const textarea = document.getElementById("message");
+        const countDisplay = document.getElementById("count");
+
+        textarea.addEventListener("input", function () {
+            const remaining = 100 - textarea.value.length;
+
+            countDisplay.textContent = remaining + " characters remaining";
+        });
+    </script>
+
+</body>
+</html>

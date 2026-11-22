@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Q6</title>
+
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hide and Show Paragraph</h1>
+
+    <button id="toggleButton">Hide Paragraph</button>
+
+    <p id="myParagraph">Hello! This paragraph can be hidden or shown.</p>
+
+    <script>
+        const button = document.getElementById("toggleButton");
+        const paragraph = document.getElementById("myParagraph");
+
+        button.addEventListener("click", function () {
+            paragraph.classList.toggle("hidden");
+
+            if (paragraph.classList.contains("hidden")) {
+                button.textContent = "Show Paragraph";
+            } else {
+                button.textContent = "Hide Paragraph";
+            }
+        });
+    </script>
+
+</body>
+</html>

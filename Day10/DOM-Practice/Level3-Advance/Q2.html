@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice - Level 3 Q2</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Registration Form</h1>
+
+    <form id="registrationForm">
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <p id="nameError" class="error"></p>
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="Enter your email">
+        <p id="emailError" class="error"></p>
+
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" placeholder="Enter 10 digit phone number">
+        <p id="phoneError" class="error"></p>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <p id="passwordError" class="error"></p>
+
+        <p id="strength">Password strength: Not entered</p>
+
+        <button type="submit">Register</button>
+
+        <p id="result"></p>
+
+    </form>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const phoneInput = document.getElementById("phone");
+        const passwordInput = document.getElementById("password");
+
+        function validateName() {
+            const name = nameInput.value.trim();
+
+            if (name.length < 3) {
+                document.getElementById("nameError").textContent =
+                    "Name must contain at least 3 characters.";
+                return false;
+            }
+
+            document.getElementById("nameError").textContent = "";
+            return true;
+        }
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!pattern.test(email)) {
+                document.getElementById("emailError").textContent =
+                    "Please enter a valid email.";
+                return false;
+            }
+
+            document.getElementById("emailError").textContent = "";
+            return true;
+        }
+
+        function validatePhone() {
+            const phone = phoneInput.value.trim();
+            const pattern = /^[6-9]\d{9}$/;
+
+            if (!pattern.test(phone)) {
+                document.getElementById("phoneError").textContent =
+                    "Enter a valid 10 digit phone number.";
+                return false;
+            }
+
+            document.getElementById("phoneError").textContent = "";
+            return true;
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value;
+
+            if (password.length < 8) {
+                document.getElementById("passwordError").textContent =
+                    "Password must contain at least 8 characters.";
+                return false;
+            }
+
+            document.getElementById("passwordError").textContent = "";
+            return true;
+        }
+
+        function checkStrength() {
+            const password = passwordInput.value;
+            const strength = document.getElementById("strength");
+
+            if (password.length === 0) {
+                strength.textContent = "Password strength: Not entered";
+            } else if (password.length < 8) {
+                strength.textContent = "Password strength: Weak";
+                strength.style.color = "red";
+            } else if (
+                /[A-Z]/.test(password) &&
+                /[a-z]/.test(password) &&
+                /[0-9]/.test(password) &&
+                /[^A-Za-z0-9]/.test(password)
+            ) {
+                strength.textContent = "Password strength: Strong";
+                strength.style.color = "green";
+            } else {
+                strength.textContent = "Password strength: Medium";
+                strength.style.color = "orange";
+            }
+        }
+
+        nameInput.addEventListener("input", validateName);
+        emailInput.addEventListener("input", validateEmail);
+        phoneInput.addEventListener("input", validatePhone);
+
+        passwordInput.addEventListener("input", function () {
+            validatePassword();
+            checkStrength();
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const validName = validateName();
+            const validEmail = validateEmail();
+            const validPhone = validatePhone();
+            const validPassword = validatePassword();
+
+            const result = document.getElementById("result");
+
+            if (validName && validEmail && validPhone && validPassword) {
+                result.textContent = "Registration successful!";
+                result.className = "success";
+            } else {
+                result.textContent = "Please correct the errors above.";
+                result.className = "error";
+            }
+        });
+    </script>
+
+</body>
+</html>
