@@ -15,15 +15,4 @@ It covers DOM manipulation, JavaScript events, form handling, and browser local 
 - Used textContent and classList to update page content and styles.
 - Used createElement() and append() to add elements dynamically.
 
-## Day 10 – JavaScript Events and To-Do App
 
-### Features
-
-- Used addEventListener() to handle user interactions.
-- Handled form submission using the submit event.
-- Used preventDefault() to control form submission.
-- Added form validation with error messages.
-- Used event delegation to handle dynamic elements.
-- Stored tasks using browser localStorage.
-- Used JSON.stringify() and JSON.parse() to save and retrieve task data.
-- Tasks remain available after refreshing the page.
