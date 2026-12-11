@@ -35,3 +35,29 @@ Salman Butt D.
 ## Screenshot
 
 ![Data Explorer Screenshot](screenshots/Data-Explorer.png)
+
+## Project Structure
+
+- index.html - Application structure
+- style.css - Responsive design
+- app.js - API fetching and product functionality
+- screenshots/ - Project screenshot
+
+## API Data Displayed
+
+- Product title
+- Product image
+- Category
+- Price
+- Rating
+
+## Testing Completed
+
+- Product loading
+- Live search
+- Category filtering
+- Name sorting
+- Price sorting
+- Empty search results
+- Error handling
+- Responsive mobile layout
