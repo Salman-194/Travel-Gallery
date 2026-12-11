@@ -61,3 +61,12 @@ Salman Butt D.
 - Empty search results
 - Error handling
 - Responsive mobile layout
+
+## Project Status
+
+Completed and tested successfully.
+
+## API Source
+DummyJSON - https://dummyjson.com/
+
+This project uses publicly available sample product data for learning and demonstration purposes.
