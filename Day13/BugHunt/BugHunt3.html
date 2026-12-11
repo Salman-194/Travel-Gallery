@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Hunt 3</title>
+</head>
+<body>
+
+    <h1>Product List</h1>
+    <div id="grid">Loading...</div>
+
+    <script>
+        async function loadProducts() {
+            const grid = document.querySelector("#grid");
+
+            try {
+                const res = await fetch("https://dummyjson.com/products?limit=4");
+
+                if (!res.ok) {
+                    throw new Error("Failed to load products");
+                }
+
+                const data = await res.json();
+
+                grid.innerHTML = data.products.map(product => `
+                    <div>
+                        <h3>${product.title}</h3>
+                        <p>${product.description}</p>
+                    </div>
+                `).join("");
+
+            } catch (error) {
+                grid.textContent = error.message;
+            }
+        }
+
+        loadProducts();
+    </script>
+
+</body>
+</html>
