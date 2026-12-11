@@ -58,7 +58,7 @@ function displayProducts(productList) {
         card.className = "product-card";
 
         card.innerHTML = `
-            <img src="${product.thumbnail}" alt="${product.title}">
+            <img src="${product.thumbnail}" alt="${product.title}" onerror="this.src='https://placehold.co/300x200?text=No+Image'">
             <h3>${product.title}</h3>
             <p>Category: ${product.category}</p>
             <p class="price">Price: $${product.price}</p>
